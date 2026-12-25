@@ -1,0 +1,8 @@
+function endCard(t){octx.fillStyle='rgba(5,8,30,.35)';octx.fillRect(0,0,W,H);
+ const k=pop(t,ENDT);octx.font='900 100px MB';const uw=octx.measureText('UNIVERSE').width;stroked('UNIVERSE',W/2-36,150,100,'#fff',0,k);stroked('LC',W/2-36+uw/2+44,136,56,'#ffd400',0,k);
+ if(t>=97.6){stroked('kelajak kashfiyotlari',W/2,245,46,'#ffd400',0,pop(t,97.6));stroked('bugungi bilimdan',W/2,300,46,'#ffd400',0,pop(t,98.4));stroked('boshlanadi!',W/2,355,46,'#ffd400',0,pop(t,99.2));}
+ if(t>=101.33){const k2=pop(t,101.33);octx.save();octx.translate(W/2,490);octx.scale(k2,k2);octx.rotate(-0.03);octx.fillStyle='#16a34a';rr(-300,-90,600,180,34);octx.fill();octx.strokeStyle='#fff';octx.lineWidth=6;octx.stroke();stroked('1 HAFTALIK',0,-40,56,'#fff');stroked('BEPUL DARS!',0,30,78,'#ffef6a');octx.restore();
+  stroked('qatnashing',W/2,618,40,'#fff',0,pop(t,102.2));}
+ if(t>=103.89){const k3=pop(t,103.89);octx.fillStyle='rgba(10,16,52,.88)';rr(50,670,620,200,32);octx.fill();octx.strokeStyle='rgba(120,180,255,.7)';octx.lineWidth=4;octx.stroke();
+  stroked('Aloqa uchun:',W/2,718,40,'#9fd8ff',0,1);octx.save();octx.translate(110,805);octx.scale(k3,k3);phoneIcon(0,0,38);octx.restore();stroked('99 596 20 02',W/2+44,805,68,'#fff',0,k3);}
+ if(t>=108.18){stroked('📍 Hamid Olimjon metro bekati yonida',W/2,920,30,'#cfd8ff',0,pop(t,108.18));}}

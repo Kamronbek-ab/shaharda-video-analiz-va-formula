@@ -1,0 +1,16 @@
+# installed packages
+node_modules
+# build output (re-made by render.cjs / audio.py / ffmpeg)
+*.mp4
+stills/
+mix.wav
+music.wav
+sfx.wav
+audio.wav
+render.log
+*.jpg
+# signed download links (work like passwords)
+urls.txt
+# secrets
+.env
+.env.*

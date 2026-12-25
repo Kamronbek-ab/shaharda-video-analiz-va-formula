@@ -1,0 +1,25 @@
+// ---------- cafe (origin) ----------
+const cafe=new THREE.Group();scene.add(cafe);
+const tileF=canvasTex(256,256,(g)=>{for(let i=0;i<8;i++)for(let j=0;j<8;j++){g.fillStyle=(i+j)%2?'#f4e6c8':'#b5382e';g.fillRect(i*32,j*32,32,32);}});tileF.wrapS=tileF.wrapT=THREE.RepeatWrapping;tileF.repeat.set(6,6);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshLambertMaterial({map:tileF}));floor.rotation.x=-PI/2;floor.position.y=0.01;cafe.add(floor);
+const wallC=lam(0xf2d39a);box(60,20,1,wallC,0,10,-14,cafe);box(1,20,60,wallC,-22,10,0,cafe);box(1,20,60,wallC,22,10,0,cafe);box(60,1,60,lam(0xfff3dc),0,20,0,cafe);
+const signT=canvasTex(512,160,(g)=>{g.fillStyle='#b5382e';g.fillRect(0,0,512,160);g.font='900 92px MB';g.textAlign='center';g.textBaseline='middle';g.lineWidth=12;g.strokeStyle='#000';g.strokeText('PIZZA',256,86);g.fillStyle='#ffd400';g.fillText('PIZZA',256,86);});
+const sign=new THREE.Mesh(new THREE.PlaneGeometry(10,3.1),new THREE.MeshBasicMaterial({map:signT}));sign.position.set(0,12.5,-13.4);cafe.add(sign);
+box(16,4,3,lam(0x8a5a2e),-9,2,-11,cafe);box(16.4,0.4,3.4,lam(0xe9dcc0),-9,4.2,-11,cafe);
+const menuT=canvasTex(256,256,(g)=>{g.fillStyle='#222';g.fillRect(0,0,256,256);g.font='900 30px MB';g.fillStyle='#fff';['MENYU','Pizza 🍕','Lavash','Choy','Sharbat'].forEach((s,i)=>g.fillText(s,24,48+i*44));});
+const menu=new THREE.Mesh(new THREE.PlaneGeometry(5,5),new THREE.MeshBasicMaterial({map:menuT}));menu.position.set(12,10,-13.4);cafe.add(menu);
+for(const x of[-14,14]){const w=new THREE.Mesh(new THREE.PlaneGeometry(1,1),basic(0x9fd8ff));}
+// table
+const table=new THREE.Group();cafe.add(table);const tw=lam(0xffffff);
+const top=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,0.3,32),lam(0xf7f7f7));top.position.y=2.9;table.add(top);box(0.5,2.8,0.5,lam(0x444444),0,1.4,0,table);
+const chairM=lam(0xd14b3a);for(const[x,z]of[[-4,0],[4,0],[0,-4]]){box(2,0.35,2,chairM,x,1.45,z,table);box(0.3,1.4,0.3,lam(0x333333),x,0.7,z,table);}
+// pizza (8 slices)
+const pizzaT=canvasTex(256,256,(g)=>{g.fillStyle='#e8a33a';g.beginPath();g.arc(128,128,126,0,PI*2);g.fill();g.fillStyle='#d9472b';g.beginPath();g.arc(128,128,108,0,PI*2);g.fill();g.fillStyle='#ffe08a';g.beginPath();g.arc(128,128,100,0,PI*2);g.fill();
+ const r=mulberry32(3);for(let i=0;i<22;i++){const a=r()*PI*2,d=r()*88;g.fillStyle='#b8202a';g.beginPath();g.arc(128+Math.cos(a)*d,128+Math.sin(a)*d,9,0,PI*2);g.fill();}for(let i=0;i<10;i++){const a=r()*PI*2,d=r()*85;g.fillStyle='#2f8a3a';g.fillRect(128+Math.cos(a)*d,128+Math.sin(a)*d,10,6);}});
+const plate=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.2,0.1,32),lam(0xffffff));plate.position.y=3.1;table.add(plate);
+const slices=[];for(let i=0;i<8;i++){const geo=new THREE.CylinderGeometry(2.1,2.1,0.16,8,1,false,i*PI/4,PI/4);const m=new THREE.Mesh(geo,[new THREE.MeshLambertMaterial({color:0xe8a33a}),new THREE.MeshLambertMaterial({map:pizzaT}),new THREE.MeshLambertMaterial({color:0xe8a33a})]);m.position.y=3.24;table.add(m);slices.push(m);}
+const handSlice=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,0.16,8,1,false,0,PI/4),[lam(0xe8a33a),new THREE.MeshLambertMaterial({map:pizzaT}),lam(0xe8a33a)]);scene.add(handSlice);
+const lamp1=new THREE.PointLight(0xffe2b0,60,40,1.4);lamp1.position.set(0,14,4);scene.add(lamp1);
+const cafeObjs=[cafe];
+// ---------- Samarqand (OX) ----------
+const grassMesh=box(400,1,400,lam(0x2f5a34),400,-0.5,0);
