@@ -4,3 +4,4 @@ music.wav
 sfx.wav
 mix.wav
 render.log
+__pycache__/
