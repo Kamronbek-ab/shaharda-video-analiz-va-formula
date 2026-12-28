@@ -1,0 +1,38 @@
+# Script of "The Smartest Kid in School", split by speaker: (id, voice, text, gap_after_seconds)
+N, K, F, TE, P = 'JBFqnCBsd6RMkjVDRZzb', 'bIHbv24MWmeRgasZH58o', 'IKne3meq5aSn9XLyUdCD', 'XrExE9yKIg1WjnnlVkGX', 'pqHfZKP75CvOlQylNhV4'  # George, Will, Charlie, Matilda, Bill
+SPK = {N: 'n', K: 'k', F: 'f', TE: 't', P: 'p'}
+LINES = [
+ ('n01', N, "One day, a teacher walked into the classroom and said:", 0.2),
+ ('t01', TE, "Today, we're having a surprise math test!", 0.4),
+ ('n02', N, "Everyone started panicking.", 0.3),
+ ('n03', N, "Except for Kevin. Kevin was smiling.", 0.4),
+ ('n04', N, "His best friend asked:", 0.1),
+ ('f01', F, "Bro, did you study?", 0.2),
+ ('k01', K, "No.", 0.3),
+ ('f02', F, "Then why are you smiling?", 0.2),
+ ('k02', K, "Because I have a plan.", 0.5),
+ ('n05', N, "The teacher handed out the papers.", 0.3),
+ ('n06', N, "Kevin immediately wrote his name, stood up, and handed in his test.", 0.4),
+ ('n07', N, "The teacher looked confused.", 0.2),
+ ('t02', TE, "Kevin, you didn't answer a single question!", 0.4),
+ ('n08', N, "Kevin smiled.", 0.2),
+ ('k03', K, "Exactly. Yesterday, you said that if I didn't know the answer, I should leave it blank.", 0.5),
+ ('n09', N, "The teacher stared at him.", 0.3),
+ ('t03', TE, "Well, congratulations. You got a zero.", 0.3),
+ ('n10', N, "Kevin looked shocked.", 0.1),
+ ('k04', K, "WAIT! WHAT ABOUT MY NAME?!", 0.5),
+ ('n11', N, "The teacher sighed.", 0.3),
+ ('t04', TE, "Fine. One point.", 0.4),
+ ('n12', N, "Kevin started celebrating like he had just won the World Cup.", 1.2),
+ ('n13', N, "His friend whispered:", 0.1),
+ ('f03', F, "Bro, you literally got one out of a hundred.", 0.3),
+ ('n14', N, "Kevin replied:", 0.1),
+ ('k05', K, "Last time I got zero. That's progress, baby!", 0.6),
+ ('n15', N, "Then the principal entered the classroom.", 0.2),
+ ('p01', P, "Kevin, why are you celebrating?", 0.3),
+ ('k06', K, "I JUST BROKE MY PERSONAL RECORD!", 1.0),
+ ('n16', N, "Mission accomplished.", 0.6),
+ ('n17', N, "Huss... Huss...", 2.2),
+]
+SET = {'n': dict(stab=0.45, style=0.35, speed=1.0), 'k': dict(stab=0.3, style=0.6, speed=1.05), 'f': dict(stab=0.4, style=0.45, speed=1.05),
+       't': dict(stab=0.45, style=0.4, speed=1.0), 'p': dict(stab=0.45, style=0.35, speed=0.95)}
