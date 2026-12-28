@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Huss Huss channel art</title>
+<style>@font-face{font-family:MB;src:url(lib/mb900.woff2)}body{margin:0;background:#222}</style></head><body>
+<canvas id="out"></canvas><canvas id="art"></canvas>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script>window.WORDS=[];</script>
+<script type="module">
+await document.fonts.load('900 60px MB');
+const E = await import('./js/engine.js'); const Wd = await import('./js/world.js'); const S = await import('./js/story.js');
+const { THREE, scene, camera, renderer, glc, V, HIDE, PI } = E;
+const art = document.getElementById('art'), g = art.getContext('2d');
+function setup(t) {
+  S.renderFrame(t); // builds the day town state
+  for (const a of E.actors) a.position.y = HIDE; for (const c of Wd.cars) c.position.y = HIDE;
+  for (const o of [Wd.phone, Wd.goldCar, Wd.gpaController]) o.position.y = HIDE;
+  for (const k in Wd.envLights) for (const l of Wd.envLights[k]) l.visible = false;
+  scene.fog = new THREE.Fog(0xcfe6f5, 140, 560); E.sun.castShadow = true; E.hemi.intensity = 1.35; E.sun.intensity = 2.7;
+}
+function pose(a, x, y, z, ry, eyes, mouth) { E.rest(a); a.rotation.set(0, ry, 0); a.scale.setScalar(a.userData.baseScale); a.position.set(x, y, z); E.setFace(a, eyes, mouth); a.userData.noBlink = true; }
+function stroked(text, x, y, size, col, lw = 0.22, rot = 0) { g.save(); g.translate(x, y); g.rotate(rot); g.font = `900 ${size}px MB`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = size * lw; g.strokeStyle = '#000'; g.strokeText(text, 0, 0); g.fillStyle = col; g.fillText(text, 0, 0); g.restore(); }
+function shoot(w, h, fov) { renderer.setPixelRatio(1); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = fov; camera.updateProjectionMatrix(); Wd.setSky('day', camera.position); Wd.sky.visible = true; Wd.clouds.visible = true; scene.background = null; renderer.render(scene, camera); art.width = w; art.height = h; g.drawImage(glc, 0, 0, w, h); }
+window.banner = () => {
+  setup(3.0); const SW = 0.32, X = 9, Z0 = 24;
+  pose(S.alex, X, SW, Z0 - 6.6, -PI / 2 + 0.3, 'happy', 'grin'); const A = S.alex.userData; A.armR.rotation.x = -2.9; A.armR.rotation.z = -0.25; A.armL.rotation.x = -1.5; A.armL.rotation.z = 0.5;
+  pose(S.jake, X, SW, Z0 + 6.4, -PI / 2 - 0.3, 'smug', 'smirk'); const J = S.jake.userData; J.armL.rotation.x = -1.4; J.armR.rotation.x = -1.4; J.armL.rotation.z = -0.75; J.armR.rotation.z = 0.75;
+  pose(S.gpa, X + 3.2, SW, Z0 + 9.6, -PI / 2 - 0.45, 'happy', 'smile'); const G = S.gpa.userData; G.armR.rotation.x = -2.7; G.armR.rotation.z = 0.3;
+  for (const a of [S.alex, S.jake, S.gpa]) E.applyFace(a, 0.5);
+  E.sunAt(X, 0, Z0, [-0.8, 1, 0.3], 30);
+  camera.position.set(X - 17, 2.9, Z0); camera.lookAt(X, 2.9, Z0);
+  shoot(2560, 1440, 56);
+  const vg = g.createRadialGradient(1280, 720, 300, 1280, 720, 1500); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.35)'); g.fillStyle = vg; g.fillRect(0, 0, 2560, 1440);
+  stroked('HUSS HUSS', 1280, 680, 132, '#ffd400', 0.2, -0.03);
+  stroked('3D ANIMATED STORIES', 1280, 790, 48, '#ffffff', 0.24, -0.03);
+  return art.toDataURL('image/png');
+};
+window.avatarPic = () => {
+  setup(3.0); const SW = 0.32;
+  pose(S.alex, 9, SW, 0, -PI / 2, 'happy', 'grin'); const A = S.alex.userData; A.head.rotation.z = 0.06; A.btnMat.emissiveIntensity = 3;
+  E.applyFace(S.alex, 0.5); E.sunAt(9, 0, 0, [-0.9, 1, 0.4], 12);
+  const h = E.headOf(S.alex); camera.position.set(h.x - 6.4, h.y + 0.2, h.z); camera.lookAt(h.x, h.y - 0.75, h.z);
+  shoot(800, 800, 40);
+  g.lineWidth = 26; g.strokeStyle = '#ffd400'; g.beginPath(); g.arc(400, 400, 387, 0, PI * 2); g.stroke();
+  return art.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>
