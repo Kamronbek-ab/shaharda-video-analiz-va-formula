@@ -8,7 +8,12 @@ const st = k => L[k][0], en = k => L[k][1];
 const SX = Wd.SX, CX = Wd.CX;
 
 // ---------------- cast ----------------
-export const huss = E.avatar({ shirt: 0x3a8ae8, torsoMap: E.hoodieTex('#3a8ae8', '#2a6ac8', '#ffffff'), hood: 0x2a6ac8, pants: 0x2a2a3a, shoes: 0xffffff, hair: 'spiky', hairColor: 0x1a1208, skin: '#e8b48a', extra: 'mustache', scale: 1.0, ph: 1, button: false });
+// Huss Huss: blue star beanie, starry blue hoodie with yellow strings
+const hussHoodie = E.canvasTex(256, 256, g => { g.fillStyle = '#2a4fd0'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#1f3ea8'; g.fillRect(0, 0, 256, 16);
+  const r = mulberry32(5); for (let i = 0; i < 26; i++) { g.fillStyle = ['#ffffff', '#ffd23a', '#ff8ac8'][i % 3]; g.globalAlpha = 0.7; const x = r() * 256, y = 20 + r() * 230, s = 2 + r() * 3; g.beginPath(); for (let k = 0; k < 10; k++) { const rr = k % 2 ? s * 0.45 : s, a = -PI / 2 + k * PI / 5; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.fill(); } g.globalAlpha = 1;
+  g.fillStyle = '#ffd23a'; g.fillRect(92, 14, 9, 84); g.fillRect(155, 14, 9, 84); g.beginPath(); g.ellipse(96, 104, 7, 10, 0, 0, PI * 2); g.ellipse(160, 104, 7, 10, 0, 0, PI * 2); g.fill();
+  g.font = '900 34px MB'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffd23a'; g.fillText('HUSS HUSS', 128, 186); g.font = '700 14px MB'; g.fillStyle = '#c8d4ff'; g.fillText('★ ★ ★', 128, 214); });
+export const huss = E.avatar({ shirt: 0x2a4fd0, torsoMap: hussHoodie, pants: 0x2a44b8, shoes: 0xf4f4f4, hair: 'beanie', hairColor: 0x2a4fd0, skin: '#f4d6b0', scale: 1.0, ph: 1, button: false });
 export const girl = E.avatar({ shirt: 0xf26aa0, pants: 0xf26aa0, shoes: 0xffffff, hair: 'long', hairColor: 0x5a2a12, skin: '#f6d2b0', extra: 'blush', scale: 0.95, ph: 2, button: false });
 export const sister = E.avatar({ shirt: 0xffc61a, pants: 0x3a5ad8, shoes: 0xffffff, hair: 'layered', hairColor: 0xc89a4a, skin: '#f6d2b0', extra: 'blush', scale: 0.95, ph: 3, button: false });
 const cashier = E.avatar({ shirt: 0x2fb36a, pants: 0x2a2a3a, shoes: 0x222222, hair: 'cap', hairColor: 0x2a1a10, skin: '#c98a5a', scale: 1.0, ph: 4, button: false });

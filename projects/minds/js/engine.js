@@ -271,6 +271,12 @@ function hair(head, style, col) {
   }
   if (style === 'short') { top(0.28); back(0.6); sides(0.35); }
   if (style === 'small') { top(0.34); back(0.7); sides(0.4); const f = box(0.9, 0.24, 0.2, hm, -0.15, 0.52, 0.68, head); f.rotation.z = 0.2; }
+  if (style === 'beanie') { // knitted beanie with a folded band and a star badge
+    const c = lam(col), band = lam(col); const dome = new THREE.Mesh(new THREE.SphereGeometry(0.86, 28, 16, 0, PI * 2, 0, PI / 2), lam(col)); dome.scale.set(1.0, 0.95, 1.0); dome.position.y = 0.7; dome.castShadow = true; head.add(dome);
+    box(1.58, 0.36, 1.58, band, 0, 0.6, 0, head);
+    const st = canvasTex(128, 128, g => { g.fillStyle = '#ffd23a'; g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 24 : 58, a = -PI / 2 + i * PI / 5; g.lineTo(64 + Math.cos(a) * r, 66 + Math.sin(a) * r); } g.closePath(); g.fill(); });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42), new THREE.MeshBasicMaterial({ map: st, transparent: true })); m.position.set(0, 0.62, 0.8); head.add(m);
+  }
   if (style === 'cap') { const c = lam(col); box(1.44, 0.4, 1.44, c, 0, 0.82, 0, head); box(1.2, 0.1, 0.7, c, 0, 0.64, 0.98, head); }
   if (style === 'long') { top(0.32); box(1.42, 1.9, 0.24, hm, 0, -0.2, -0.66, head); sides(1.5); }
   if (style === 'bun') { top(0.32); back(0.7); sides(0.4); box(0.6, 0.5, 0.6, hm, 0, 1.15, -0.3, head); }
