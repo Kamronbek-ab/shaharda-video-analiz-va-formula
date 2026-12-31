@@ -160,9 +160,10 @@ S(() => st('n16') - 0.05, exAt, 'eve', (t, k) => { joggers(t); hussLift(t, []); 
 S(exAt, () => st('h04') - 0.15, 'eve', (t, k) => { joggers(t); hussLift(t, ['h04']); const h = hd(huss); cam(h.clone().add(V(lerp(-2.4, -1.8, ease(k)), -0.4, lerp(10, 9, ease(k)))), h.clone().add(V(0.4, -1.4, 0)), 42); focusOn(h); });
 S(() => st('h04') - 0.15, () => st('n17') - 0.05, 'eve', (t, k) => { hussLift(t, ['h04']); const h = hd(huss); cam(h.clone().add(V(-0.9, -0.1, 3.6)), h.clone().add(V(0.2, -0.3, 0)), 40); focusOn(h); });
 // 17 — some people never change
-S(() => st('n17') - 0.05, () => END, 'eve', (t, k) => { hussLift(t, []); put(nar, Wd.BENCHX - 6, SW, 11.4, 0.5, 'half', 'flat'); idle(nar, t); nar.userData.armL.rotation.x = -0.6; nar.userData.armR.rotation.x = -0.6; nar.userData.armL.rotation.z = -0.5; nar.userData.armR.rotation.z = 0.5; cam(V(Wd.BENCHX - 2.6, 4.6, lerp(22, 20, ease(k))), V(Wd.BENCHX - 2.4, 3.4, 10), 42); focusOn(V(Wd.BENCHX - 2, 3, 10.4)); });
+const lastShot = (t, k) => { hussLift(t, []); put(nar, Wd.BENCHX - 6, SW, 11.4, 0.5, 'half', 'flat'); idle(nar, t); nar.userData.armL.rotation.x = -0.6; nar.userData.armR.rotation.x = -0.6; nar.userData.armL.rotation.z = -0.5; nar.userData.armR.rotation.z = 0.5; cam(V(Wd.BENCHX - 2.6, 4.6, lerp(22, 20, ease(k))), V(Wd.BENCHX - 2.4, 3.4, 10), 42); focusOn(V(Wd.BENCHX - 2, 3, 10.4)); };
+S(() => st('n17') - 0.05, () => END, 'eve', lastShot);
 const END = en('n17') + 0.6;
-S(() => END, 999, 'eve', (t, k) => { cam(V(0, -400, 0), V(0, -400, -10), 40); });
+S(() => END, 999, 'eve', (t, k) => lastShot(t, 1)); // no end card: the last shot holds
 const val = v => typeof v === 'function' ? v() : v;
 
 // ---------------- light ----------------
@@ -180,7 +181,7 @@ function pill(s, x, y, size, a = 1, icon = false, col = '#fff') { octx.save(); o
   if (icon) { const ix = x - pw / 2 + size * 0.55, s2 = size * 0.85; const gr = octx.createLinearGradient(ix, y + s2 / 2, ix + s2, y - s2 / 2); gr.addColorStop(0, '#feda75'); gr.addColorStop(0.4, '#d62976'); gr.addColorStop(1, '#4f5bd5'); octx.fillStyle = gr; octx.beginPath(); octx.roundRect(ix, y - s2 / 2, s2, s2, s2 * 0.28); octx.fill(); octx.strokeStyle = '#fff'; octx.lineWidth = 2; octx.beginPath(); octx.arc(ix + s2 / 2, y, s2 * 0.22, 0, PI * 2); octx.stroke(); }
   octx.fillStyle = col; octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.fillText(s, x + (icon ? size * 0.55 : 0), y + 1); octx.restore(); }
 function text(s, x, y, size, col = '#fff', a = 1, glowC = 'rgba(0,0,0,.7)') { octx.save(); octx.globalAlpha = a; octx.font = `900 ${size}px MB`; octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.shadowColor = glowC; octx.shadowBlur = 24; octx.fillStyle = col; octx.fillText(s, x, y); octx.restore(); }
-function drawCaption(t) { if (!showCaps || t >= END) return; const c = caps.find(k => t >= k[0] && t < k[1]); if (c) pill(c[2], W / 2, 976, 31, clamp((t - c[0]) / 0.08)); pill('husshuss', W / 2, 1060, 24, 0.95, true); }
+function drawCaption(t) { if (!showCaps) return; const c = caps.find(k => t >= k[0] && t < k[1]); if (c) pill(c[2], W / 2, 976, 31, clamp((t - c[0]) / 0.08)); pill('husshuss', W / 2, 1060, 24, 0.95, true); }
 
 // ---- cinematic extras: rim light behind whatever the camera looks at, drifting dust
 const rim = new THREE.DirectionalLight(0xffc48a, 0); scene.add(rim); scene.add(rim.target);
@@ -214,6 +215,6 @@ export function renderFrame(t, frame = Math.round(t * 30)) {
   for (const id of ['g03', 'g04', 'g05']) for (const o of ON.g) { const t0 = st(id) + o; if (t >= t0 && t < t0 + 0.1) { octx.fillStyle = `rgba(255,220,150,${0.16 * (1 - (t - t0) / 0.1)})`; octx.fillRect(0, 0, W, H); } }
   if (t < 0.3) { octx.fillStyle = `rgba(0,0,0,${1 - t / 0.3})`; octx.fillRect(0, 0, W, H); }
   drawCaption(t);
-  if (t >= END) { octx.fillStyle = '#0a0806'; octx.fillRect(0, 0, W, H); const a = clamp((t - END) / 0.4); text('THE END', W / 2, 600, 92, '#ffd23a', a, 'rgba(255,150,40,.8)'); pill('husshuss', W / 2, 1060, 24, a, true); }
+  
 }
 window.DBG = () => { const c = camera.position; const o = [[c.x, c.y, c.z].map(v => v.toFixed(1))]; for (const a of E.actors) if (a.position.y > -100) o.push([a.userData.o.shirt.toString(16), a.position.x.toFixed(1), a.position.y.toFixed(1), a.position.z.toFixed(1)]); return o; };
